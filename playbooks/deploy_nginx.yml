@@ -1,0 +1,19 @@
+---
+- name: Deploy NGINX on Ubuntu
+  hosts: webserver
+  become: yes
+  tasks:
+    - name: Update apt repo
+      apt:
+        update_cache: yes
+
+    - name: Install NGINX
+      apt:
+        name: nginx
+        state: present
+
+    - name: Enable and start NGINX
+      service:
+        name: nginx
+        state: started
+        enabled: yes
